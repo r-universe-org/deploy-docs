@@ -44,7 +44,7 @@ get_docs_repos <- function(active_only = FALSE){
 }
 
 list_ropensci_docs_repos <- function(){
-  repos <- gh::gh('/users/ropensci-docs/repos?per_page=100', .limit = 1e6)
+  repos <- gh::gh('/users/ropensci-docs/repos', .limit = Inf)
   lapply(repos, function(x){
     x$active = abs(parse_time(x$pushed_at) - parse_time(x$created_at)) > 1
     return(x)
